@@ -11,6 +11,8 @@ import { useRemitos } from '../../hooks/useRemitos';
 import { getErrorMessage } from '../../lib/errors';
 import { clienteSchema, type ClienteValues } from '../../lib/remitoSchemas';
 
+const SUGERENCIAS_CLIENTE = ['S/n'];
+
 /**
  * Paso 1 de una venta: se crea el remito solo con el nombre del cliente y se pasa
  * directo a su pantalla de edición, donde se cargan los productos. Debajo se listan
@@ -23,6 +25,7 @@ export default function NuevoRemito() {
 
   const {
     register,
+    setValue,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<ClienteValues>({
@@ -61,6 +64,18 @@ export default function NuevoRemito() {
           error={errors.nombre_cliente?.message}
           {...register('nombre_cliente')}
         />
+        <div className="flex flex-wrap gap-2">
+            {SUGERENCIAS_CLIENTE.map((s) => (
+              <button
+                key={s}
+                type="button"
+                className="btn btn-soft px-3 py-1.5 text-xs"
+                onClick={() => setValue('nombre_cliente', s, { shouldValidate: true })}
+              >
+                {s}
+              </button>
+            ))}
+          </div>
         <Button type="submit" large loading={isSubmitting} className="w-full">
           Crear remito <ArrowRight size={18} />
         </Button>

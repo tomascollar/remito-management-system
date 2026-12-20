@@ -18,7 +18,7 @@ interface Props {
 // Atajos de texto para los casos más comunes de cada tipo
 const SUGERENCIAS: Record<Tipo, string[]> = {
   suma: ['Saldo pendiente'],
-  resta: ['Descuento', 'Vacíos devueltos'],
+  resta: ['Transferencia', 'Vacíos devueltos'],
 };
 
 /**
