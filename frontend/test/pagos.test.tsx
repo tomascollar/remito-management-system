@@ -124,21 +124,21 @@ describe('detalle del remito: entregas', () => {
 });
 
 describe('detalle del remito: ajustes', () => {
-  it('agrega un descuento como monto negativo', async () => {
+   it('agrega una transferencia como monto negativo', async () => {
     vi.mocked(remitosApi.getRemito).mockResolvedValue(remito());
     vi.mocked(remitosApi.agregarAjuste).mockResolvedValue(
-      remito({ ajustes: [{ _id: 'a1', concepto: 'Descuento', monto: -200 }], total: 2800, saldo: 2800 }),
+      remito({ ajustes: [{ _id: 'a1', concepto: 'Transferencia', monto: -200 }], total: 2800, saldo: 2800 }),
     );
     const user = userEvent.setup();
     ui();
     await user.click(await screen.findByRole('button', { name: /^Ajuste/ }));
     await user.click(screen.getByRole('button', { name: 'Resta del total' }));
-    await user.click(screen.getByRole('button', { name: 'Descuento' })); // atajo de concepto
+    await user.click(screen.getByRole('button', { name: 'Transferencia' })); // atajo de concepto
     await user.type(screen.getByLabelText('Monto'), '200');
     await user.click(screen.getByRole('button', { name: 'Agregar ajuste' }));
 
-    expect(remitosApi.agregarAjuste).toHaveBeenCalledWith('r1', { concepto: 'Descuento', monto: -200, resaltado: false });
-    expect(await screen.findByRole('button', { name: 'Quitar ajuste Descuento' })).toBeInTheDocument();
+    expect(remitosApi.agregarAjuste).toHaveBeenCalledWith('r1', { concepto: 'Transferencia', monto: -200, resaltado: false });
+    expect(await screen.findByRole('button', { name: 'Quitar ajuste Transferencia' })).toBeInTheDocument();
   });
 
   it('"Resaltar línea" se envía al servidor y la línea se ve marcada (vacíos devueltos como descuento)', async () => {
